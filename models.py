@@ -1,6 +1,7 @@
 from sqlalchemy import Boolean, Column, Integer, String
 from database import Base
 from pydantic import BaseModel
+from typing import Optional
 
 
 class User(Base):
@@ -26,3 +27,7 @@ class PostBase(BaseModel):
 class UserBase(BaseModel):
     username: str
     
+class PostUpdate(BaseModel):
+    title: Optional[str] = None
+    content: Optional[str] = None
+    user_id: Optional[int] = None
